@@ -3,7 +3,7 @@ This page is English first, then Chinese. The skill works for Chinese users as w
 这一页前面是英文，后面是中文。中文用户同样适用，[点这里直接跳到中文](#中文)。
 
 <p align="center">
-  <img alt="x-engage: Write the reply the author answers." src="../assets/banner.png" width="100%">
+  <img alt="x-engage: Write the reply the author answers." src="../../assets/banner.png" width="100%">
 </p>
 
 # x-engage
@@ -13,6 +13,8 @@ This page is English first, then Chinese. The skill works for Chinese users as w
 Growing on X is mostly about showing up in the right conversations. x-engage finds those conversations for you and drafts what to say.
 
 Type `/x-engage @yourhandle` in your AI agent. It reads your account, finds fresh posts in your niche, and writes replies in your own voice. You copy the ones you like and post them yourself.
+
+Works in Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Grok, ChatGPT, and other AI tools. [Find yours](#works-with).
 
 <p align="center">
   <a href="#how-it-works"><b>How it works</b></a> ·
@@ -128,32 +130,83 @@ Ask in English and you get English cards. Ask in Chinese and you get Chinese car
 
 ## Quick start
 
-**What you need**
-
-- An AI agent that supports skills, such as Cursor or Claude Code.
-- A way for that agent to read X, such as an X connector or MCP server that can look up users, read posts, and search. It only needs to read. No X API key and no X Premium.
-
-**1. Install**
-
-From this folder:
-
-```bash
-# Cursor
-mkdir -p ~/.cursor/skills && cp -R . ~/.cursor/skills/x-engage
-
-# Claude Code
-mkdir -p ~/.claude/skills && cp -R . ~/.claude/skills/x-engage
-```
-
-**2. Open a new chat** so the agent picks up the skill.
-
-**3. Run it**
+x-engage works in almost any AI tool. Find yours below, install it, open a new chat, and type:
 
 ```text
 /x-engage @yourhandle
 ```
 
-To change your niche, tone, or topics to avoid for one run, just reply to the profile card with the change.
+If your tool uses `/` for something else, type `x-engage @yourhandle` without the slash. To change your niche, tone, or topics to avoid for one run, reply to the profile card with the change.
+
+### Works with
+
+| Tool | How to install |
+| :-- | :-- |
+| Claude Code | [Plugin](#claude-code), two commands |
+| Gemini CLI | [Extension](#gemini-cli), one command |
+| Codex, Cursor, GitHub Copilot, OpenCode, Grok Build | [One command](#any-agent-that-reads-skills) |
+| Grok Bot | [Send it the link](#grok-bot) |
+| ChatGPT, Gemini app, Claude.ai, Grok chat, and other chat apps | [Paste one prompt](#chat-apps) |
+
+### It needs to read X
+
+The skill only reads X: it looks up your profile, reads posts, and searches. It never needs an X API key or X Premium.
+
+- **Grok and Grok Bot** can search X on their own, so they work without extra setup.
+- **Other tools** need an X connector or MCP server that can look up users, read posts, and search.
+
+If your tool can't read X, x-engage tells you what is missing and stops. It never makes up posts.
+
+### Claude Code
+
+```bash
+claude plugin marketplace add Noel0Kwan/X-SKILLS
+claude plugin install x-engage@noel0kwan
+```
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/Noel0Kwan/X-SKILLS
+```
+
+### Any agent that reads skills
+
+Codex, Cursor, GitHub Copilot, OpenCode, and Grok Build all read skills from the same folder, `~/.agents/skills`. One command puts x-engage there:
+
+```bash
+npx skills add Noel0Kwan/X-SKILLS -g
+```
+
+Or, without Node.js:
+
+```bash
+git clone https://github.com/Noel0Kwan/X-SKILLS.git
+cd X-SKILLS
+./install.sh            # Windows PowerShell: .\install.ps1
+```
+
+The script installs to `~/.agents/skills` and to `~/.claude/skills` (for Claude Code). Use `--target agents` or `--target claude` for just one, and `--uninstall` to remove it. If your tool lists x-engage twice, reinstall with one target.
+
+### Grok Bot
+
+Send this to your Grok Bot in a one-to-one chat:
+
+```text
+Install the x-engage skill from https://github.com/Noel0Kwan/X-SKILLS (folder skills/x-engage) as a private skill.
+```
+
+Then ask: `/x-engage @yourhandle`. Once it works, you can turn it into a routine, for example: "Every weekday at 9:00, run x-engage for @yourhandle and send me the cards."
+
+### Chat apps
+
+For apps that can't install skills:
+
+1. Open [`prompts/x-engage.md`](../../prompts/x-engage.md), click **Raw**, and copy all of it.
+2. Paste it as the first message of a new chat, or into your project's instructions if the app has projects.
+3. Send `x-engage @yourhandle`.
+
+Chat apps can't save files, so at the end of each run the reply lists the authors it suggested. Paste that list next time and it won't send you to the same people.
 
 ## FAQ
 
@@ -181,14 +234,17 @@ Smaller accounts don't bring you new readers. Much bigger accounts get hundreds 
 <details>
 <summary><b>What does it save on my computer?</b></summary>
 
-Only a list of the authors and posts it suggested, in `~/.x-engage/<handle>.md`. Entries older than 14 days are removed. It's there so the next run doesn't send you to the same people again. Your profile card is not saved.
+Only a list of the authors and posts it suggested, in `~/.x-engage/<handle>.md`. Entries older than 14 days are removed. It's there so the next run doesn't send you to the same people again. Your profile card is not saved. In chat apps nothing is saved; the list is printed at the end of the reply instead.
 
 </details>
 
 ## Files
 
-- `SKILL.md`: the steps the agent follows
-- `references/reply-types.md`: the ten reply types, each with a Chinese and an English example
+- `skills/x-engage/SKILL.md`: the steps the agent follows
+- `skills/x-engage/references/reply-types.md`: the ten reply types, each with a Chinese and an English example
+- `prompts/x-engage.md`: both files above as one prompt for chat apps, built by `tools/build.py`
+- `install.sh`, `install.ps1`: copy the skill into your agents' skill folders
+- `.claude-plugin/`, `gemini-extension.json`: the Claude Code plugin and Gemini CLI extension
 
 License: [MIT](LICENSE).
 
@@ -203,6 +259,8 @@ License: [MIT](LICENSE).
 在 X 上涨粉，关键是出现在对的对话里。x-engage 帮你找到这些对话，并替你想好说什么。
 
 在 AI 助手里输入 `/x-engage @你的用户名`。它会读你的账号，找你领域里刚发出的帖，用你自己的语气写好评论。你挑喜欢的，复制过去自己发。
+
+支持 Claude Code、Codex、Gemini CLI、Cursor、GitHub Copilot、Grok、ChatGPT 等 AI 工具。[看看你的工具怎么装](#支持的工具)。
 
 <p align="center">
   <a href="#它怎么用"><b>它怎么用</b></a> ·
@@ -320,32 +378,83 @@ X 决定把什么推给你，靠的是猜：猜每个读者看到这条帖会做
 
 ## 快速开始
 
-**你需要**
-
-- 一个支持 skill 的 AI 助手，比如 Cursor 或 Claude Code。
-- 让这个助手能读 X，比如接上一个能查用户、读帖子、搜索的 X 连接器或 MCP。只需要读，不需要 X API key，也不需要 X Premium。
-
-**1. 安装**
-
-在这个文件夹里执行：
-
-```bash
-# Cursor
-mkdir -p ~/.cursor/skills && cp -R . ~/.cursor/skills/x-engage
-
-# Claude Code
-mkdir -p ~/.claude/skills && cp -R . ~/.claude/skills/x-engage
-```
-
-**2. 新开一个对话**，让助手加载这个 skill。
-
-**3. 运行**
+x-engage 几乎能在所有 AI 工具里用。在下面找到你用的工具，装好，新开一个对话，输入：
 
 ```text
 /x-engage @你的用户名
 ```
 
-想在这一次改领域、语气或不碰的话题，直接在人设卡下面回复要改的内容就行。
+如果你的工具把 `/` 用作别的功能，就去掉斜杠，输入 `x-engage @你的用户名`。想在这一次改领域、语气或不碰的话题，直接在人设卡下面回复要改的内容就行。
+
+### 支持的工具
+
+| 工具 | 怎么装 |
+| :-- | :-- |
+| Claude Code | [插件](#claude-code-1)，两条命令 |
+| Gemini CLI | [扩展](#gemini-cli-1)，一条命令 |
+| Codex、Cursor、GitHub Copilot、OpenCode、Grok Build | [一条命令](#支持-skill-的其他工具) |
+| Grok Bot | [把链接发给它](#grok-bot-1) |
+| ChatGPT、Gemini 网页版、Claude.ai、Grok 聊天，以及其他聊天工具 | [粘贴一段提示词](#聊天工具) |
+
+### 它需要能读 X
+
+这个 skill 只读 X：查你的主页、读帖子、搜索。不需要 X API key，也不需要 X Premium。
+
+- **Grok 和 Grok Bot** 自己就能搜 X，装好就能用。
+- **其他工具**需要接上一个能查用户、读帖子、搜索的 X 连接器或 MCP。
+
+工具读不了 X 时，x-engage 会告诉你缺什么，然后停下。它不会编造帖子。
+
+### Claude Code
+
+```bash
+claude plugin marketplace add Noel0Kwan/X-SKILLS
+claude plugin install x-engage@noel0kwan
+```
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/Noel0Kwan/X-SKILLS
+```
+
+### 支持 skill 的其他工具
+
+Codex、Cursor、GitHub Copilot、OpenCode 和 Grok Build 都从同一个文件夹 `~/.agents/skills` 读取 skill。一条命令就能装进去：
+
+```bash
+npx skills add Noel0Kwan/X-SKILLS -g
+```
+
+没装 Node.js 的话：
+
+```bash
+git clone https://github.com/Noel0Kwan/X-SKILLS.git
+cd X-SKILLS
+./install.sh            # Windows PowerShell：.\install.ps1
+```
+
+脚本会同时装进 `~/.agents/skills` 和 `~/.claude/skills`（给 Claude Code 用）。只想装一处，就加 `--target agents` 或 `--target claude`；要卸载，加 `--uninstall`。如果你的工具里 x-engage 出现了两次，就只装一处。
+
+### Grok Bot
+
+在和 Grok Bot 的一对一对话里发这句：
+
+```text
+Install the x-engage skill from https://github.com/Noel0Kwan/X-SKILLS (folder skills/x-engage) as a private skill.
+```
+
+然后输入 `/x-engage @你的用户名`。跑通之后，可以把它设成定时任务，比如：「每个工作日 9 点，帮 @你的用户名 跑一次 x-engage，把卡片发给我。」
+
+### 聊天工具
+
+不能装 skill 的聊天工具：
+
+1. 打开 [`prompts/x-engage.md`](../../prompts/x-engage.md)，点 **Raw**，全选复制。
+2. 粘贴成新对话的第一条消息；如果工具有「项目」，也可以贴进项目的说明里。
+3. 发送 `x-engage @你的用户名`。
+
+聊天工具存不了文件，所以每次运行结束时，回复里会列出这次推荐过的作者。下次把这段贴回去，它就不会把你带到同一批人那里。
 
 ## 常见问题
 
@@ -373,13 +482,16 @@ mkdir -p ~/.claude/skills && cp -R . ~/.claude/skills/x-engage
 <details>
 <summary><b>它会在我电脑上存什么？</b></summary>
 
-只存它推荐过的作者和帖子，放在 `~/.x-engage/<用户名>.md`，超过 14 天的会删掉。这样下次不会把你带到同一批人那里。人设卡不保存。
+只存它推荐过的作者和帖子，放在 `~/.x-engage/<用户名>.md`，超过 14 天的会删掉。这样下次不会把你带到同一批人那里。人设卡不保存。在聊天工具里什么都不存，这份名单会直接列在回复最后。
 
 </details>
 
 ## 文件
 
-- `SKILL.md`：助手执行的步骤
-- `references/reply-types.md`：十种回复写法，每种都有中文和英文例子
+- `skills/x-engage/SKILL.md`：助手执行的步骤
+- `skills/x-engage/references/reply-types.md`：十种回复写法，每种都有中文和英文例子
+- `prompts/x-engage.md`：把上面两个文件合成一段，给聊天工具用，由 `tools/build.py` 生成
+- `install.sh`、`install.ps1`：把 skill 复制到各个工具的 skill 文件夹
+- `.claude-plugin/`、`gemini-extension.json`：Claude Code 插件和 Gemini CLI 扩展
 
 许可见 [MIT](LICENSE)。
