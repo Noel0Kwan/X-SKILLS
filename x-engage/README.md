@@ -1,6 +1,6 @@
-This page is English first, then Chinese. The skill is for Chinese users as well as English users.
+This page is English first, then Chinese. The skill works for Chinese users as well as English users.
 
-这一页前面是英文，后面是中文。中文用户同样适用。
+这一页前面是英文，后面是中文。中文用户同样适用，[点这里直接跳到中文](#中文)。
 
 <p align="center">
   <img alt="x-engage: Write the reply the author answers." src="../assets/banner.png" width="100%">
@@ -10,7 +10,17 @@ This page is English first, then Chinese. The skill is for Chinese users as well
 
 **Write the reply the author answers.**
 
-x-engage is an agent skill for X (Twitter) creators. Give it your handle. It reads your account, finds fresh posts in your niche where a reply can still be seen, and drafts replies, quote captions, and a repost in your own voice. You post them by hand.
+Growing on X is mostly about showing up in the right conversations. x-engage finds those conversations for you and drafts what to say.
+
+Type `/x-engage @yourhandle` in your AI agent. It reads your account, finds fresh posts in your niche, and writes replies in your own voice. You copy the ones you like and post them yourself.
+
+<p align="center">
+  <a href="#how-it-works"><b>How it works</b></a> ·
+  <a href="#before-and-after"><b>Before and after</b></a> ·
+  <a href="#why-replies"><b>Why replies</b></a> ·
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="#faq"><b>FAQ</b></a>
+</p>
 
 ## Built by
 
@@ -20,30 +30,13 @@ x-engage is an agent skill for X (Twitter) creators. Give it your handle. It rea
 - X: [@noel0kwan](https://x.com/noel0kwan)
 - GitHub: [@noel0kwan](https://github.com/Noel0Kwan)
 
-## Why replies
+## How it works
 
-X ranks For You with a weighted sum of predicted actions. The defaults below were synced from its live config on December 9, 2026:
-
-| Action | Weight |
-| :-- | --: |
-| Like | 0.708 |
-| Repost | 1.0 |
-| Reply | 5.0 |
-| Quote | 5.0 |
-| Share in a DM | 5.0 |
-| Follow the author | 4.0 |
-| Copy the link to share | 20.0 |
-| Extra on a reply between two people who follow each other | +15.0 |
-| Not interested | −55.72 |
-| Block | −31.2 |
-| Mute | −58.8 |
-| Report | −234.0 |
-
-Source: [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm/blob/main/vm-ranker/params.rs), noted in the file as `last sync 2026-12-09T00:49:33Z`.
-
-Each weight multiplies the predicted chance that a reader will do that action. It does not count likes or replies. A reply weight of 5.0 beside a like weight of 0.708 does not mean one reply equals seven likes. Likes are common and replies are rare, so the reply weight is larger so the rarer action can move the ranking.
-
-The direction is still plain. A reply and a quote outweigh a like. A reply between mutual follows gets another +15. "Not interested" is −55.72 and mute is −58.8, heavier than a real reply. "So true" and "bookmarking this" give the reader nothing to answer, and they are the replies people dismiss. x-engage writes the other kind.
+1. **You type one line:** `/x-engage @yourhandle`
+2. **It reads your account** and shows a short profile card: your niche, your languages, your tone, and topics you avoid. If something is unclear, it asks you first.
+3. **It finds posts worth replying to.** Fresh posts in your niche from accounts a bit bigger than yours.
+4. **It gives you up to 8 drafts:** 5 replies, 2 quote posts, and 1 repost. Each one is ready to copy.
+5. **You post the ones you like, by hand.** The skill never posts for you.
 
 ## Before and after
 
@@ -59,21 +52,65 @@ An x-engage draft:
 
 > Usage pricing is easy to explain. It does not explain why the heavy users are the ones who stay.
 
-The second one agrees, then names the case the post skipped. The author has a reason to answer it.
+The first reply gives the author nothing to say back. The second agrees, then points out something the post missed. That gives the author a reason to answer, and gives the author's readers a reason to look at your profile.
 
-## What one run gives you
+## Why replies
 
-**A profile card first.** Niche, languages, tone, and topics to avoid, read from your bio, pinned post, and recent posts. If it cannot tell your niche or language, it shows the card and asks before searching.
+X decides what shows up in For You by guessing what each reader will do with a post, then adding up those guesses. Each action has a weight. A bigger weight means X values that action more.
 
-**Up to 8 cards: 5 replies, 2 quote captions, and 1 plain repost.** Each post is picked so your reply still gets seen:
+These are X's current default weights for the most common actions:
 
-- The author has 10× to 100× your followers. Their readers are worth reaching, and the account is small enough that the author may still read replies.
-- The post is under 90 minutes old, so your reply lands while it is still being shown.
-- It has fewer than 20 replies, so yours is not buried.
+| Action | Weight |
+| :-- | --: |
+| Like | 0.708 |
+| Repost | 1.0 |
+| **Reply** | **5.0** |
+| **Quote** | **5.0** |
+| Mute the author | −58.8 |
 
-**Drafts that sound like you.** Ten reply types, such as add a fact, name the missing case, or ask the skipped question. The five replies in one run all use different types. Each draft names a specific number, name, condition, or disagreement from the post. No hashtags, and it stays inside X's weighted length.
+What this means for you:
 
-A card looks like this:
+- **A reply or a quote counts for much more than a like.** That is why x-engage writes replies, not likes.
+- **Annoying people costs a lot.** Mute is −58.8. A reply that reads like a bot can do more harm than good.
+- **Don't read it as "1 reply = 7 likes".** The weights multiply X's guess of how likely a reader is to act, not the number of actions. Replies are rarer than likes, so they get a bigger weight.
+
+<details>
+<summary><b>See the full weight table</b></summary>
+
+| Action | Weight |
+| :-- | --: |
+| Like | 0.708 |
+| Repost | 1.0 |
+| Reply | 5.0 |
+| Quote | 5.0 |
+| Share in a DM | 5.0 |
+| Follow the author | 4.0 |
+| Copy the link to share | 20.0 |
+| Extra on a reply when the two people follow each other | +15.0 |
+| Not interested | −55.72 |
+| Block | −31.2 |
+| Mute | −58.8 |
+| Report | −234.0 |
+
+Source: X's open-source ranking code, [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm/blob/main/vm-ranker/params.rs). The file says it was synced from X's live settings on December 9, 2026. X can change these at any time.
+
+</details>
+
+## What you get
+
+**First, a profile card.** It reads your bio, pinned post, and recent posts, then writes down your niche, languages, tone, and topics to avoid. You can correct any of it before it searches.
+
+**Then, up to 8 drafts.** Every post it picks passes three checks, so your reply still gets seen:
+
+| Check | Why |
+| :-- | :-- |
+| The author has 10× to 100× your followers | Their readers are worth reaching, and they are still small enough to read replies |
+| The post is less than 90 minutes old | X is still showing it to people |
+| It has fewer than 20 replies | Yours won't get buried |
+
+**Drafts that sound like you.** It copies your sentence length and wording from your own posts. The 5 replies each use a different approach, such as adding a fact, naming a missing case, or asking the question the post skipped. Every draft mentions something specific from the post. No hashtags. Each draft stays under 200 by X's count, where a Chinese character counts as 2.
+
+A draft card looks like this:
 
 ```text
 1. Reply
@@ -86,47 +123,93 @@ Draft:
 Usage pricing is easy to explain. It does not explain why the heavy users are the ones who stay.
 ```
 
-Ask in English and the cards are in English. Ask in Chinese and they are in Chinese. Each draft uses the language of the post it answers.
+Ask in English and you get English cards. Ask in Chinese and you get Chinese cards. Each draft is written in the language of the post it replies to.
 
-## Install
+## Quick start
 
-From this directory:
+**What you need**
+
+- An AI agent that supports skills, such as Cursor or Claude Code.
+- A way for that agent to read X, such as an X connector or MCP server that can look up users, read posts, and search. It only needs to read. No X API key and no X Premium.
+
+**1. Install**
+
+From this folder:
 
 ```bash
-mkdir -p ~/.cursor/skills
-cp -R . ~/.cursor/skills/x-engage
+# Cursor
+mkdir -p ~/.cursor/skills && cp -R . ~/.cursor/skills/x-engage
+
+# Claude Code
+mkdir -p ~/.claude/skills && cp -R . ~/.claude/skills/x-engage
 ```
 
-Start a new chat after installing. The chat needs a read-only X connection. No X API key is needed.
+**2. Open a new chat** so the agent picks up the skill.
 
-## Start
+**3. Run it**
 
 ```text
 /x-engage @yourhandle
 ```
 
-Put your handle in the same message. To change the niche, tone, or topics to avoid for one run, write it in your reply to the card.
+To change your niche, tone, or topics to avoid for one run, just reply to the profile card with the change.
 
-## What stays in your hands
+## FAQ
 
-You post every draft yourself. The skill does not post, like, follow, or repost, and it does not write your original posts.
+<details>
+<summary><b>Does it post for me?</b></summary>
 
-## Log
+No. It only writes drafts. It never posts, likes, follows, or reposts. It also does not write your own original posts.
 
-Suggested authors and posts go to `~/.x-engage/<handle>.md` on your computer and are kept for 14 days, so the next run does not send you to the same people. Your profile card is not saved.
+</details>
+
+<details>
+<summary><b>Could this get my account flagged?</b></summary>
+
+The skill takes no actions on X. You post everything by hand. It also avoids spam habits: no hashtags, at most 8 drafts per run, and it skips giveaways, "reply to win" posts, rage bait, and ads. How you use your account is still up to you.
+
+</details>
+
+<details>
+<summary><b>Why accounts 10× to 100× my size?</b></summary>
+
+Smaller accounts don't bring you new readers. Much bigger accounts get hundreds of replies, so yours gets lost and the author never reads it. 10× to 100× is the middle ground.
+
+</details>
+
+<details>
+<summary><b>What does it save on my computer?</b></summary>
+
+Only a list of the authors and posts it suggested, in `~/.x-engage/<handle>.md`. Entries older than 14 days are removed. It's there so the next run doesn't send you to the same people again. Your profile card is not saved.
+
+</details>
 
 ## Files
 
-- `SKILL.md`: the steps for a run
-- `references/reply-types.md`: the ten reply types, with one Chinese and one English example each
+- `SKILL.md`: the steps the agent follows
+- `references/reply-types.md`: the ten reply types, each with a Chinese and an English example
 
 License: [MIT](LICENSE).
 
-# x-engage
+---
+
+<a id="中文"></a>
+
+# x-engage（中文）
 
 **写出作者会回的那条回复。**
 
-x-engage 是给 X（Twitter）创作者用的 Agent Skill。你给它用户名，它先读你的账号，再在你的赛道里找刚发出、回复还能被看到的帖，用你自己的语气起草评论、引用配文和一条转发。发布由你亲手完成。
+在 X 上涨粉，关键是出现在对的对话里。x-engage 帮你找到这些对话，并替你想好说什么。
+
+在 AI 助手里输入 `/x-engage @你的用户名`。它会读你的账号，找你领域里刚发出的帖，用你自己的语气写好评论。你挑喜欢的，复制过去自己发。
+
+<p align="center">
+  <a href="#它怎么用"><b>它怎么用</b></a> ·
+  <a href="#改写前后"><b>改写前后</b></a> ·
+  <a href="#为什么是回复"><b>为什么是回复</b></a> ·
+  <a href="#快速开始"><b>快速开始</b></a> ·
+  <a href="#常见问题"><b>常见问题</b></a>
+</p>
 
 ## 作者
 
@@ -138,9 +221,52 @@ x-engage 是给 X（Twitter）创作者用的 Agent Skill。你给它用户名�
 - X: [@noel0kwan](https://x.com/noel0kwan)
 - GitHub: [@noel0kwan](https://github.com/Noel0Kwan)
 
+## 它怎么用
+
+1. **你输入一句话：** `/x-engage @你的用户名`
+2. **它读你的账号**，给你一张简短的人设卡：你的领域、用什么语言、什么语气、哪些话题不碰。有拿不准的地方，它会先问你。
+3. **它去找值得评论的帖**：你领域里刚发出的、比你稍大一些的账号的帖。
+4. **它给你最多 8 条草稿**：5 条评论、2 条引用、1 条转发，每条都能直接复制。
+5. **你挑喜欢的，自己发出去。** 它从不替你发。
+
+## 改写前后
+
+原帖：
+
+> 按使用量计价，是 SaaS 最公平的方式。
+
+常见的回复：
+
+> 太准了，这篇我存下来。
+
+x-engage 的草稿：
+
+> 按使用量计价确实好解释。它解释不了的是，重用户正好是留下来的那些人。
+
+第一条回复，作者没什么可回的。第二条先认同，再点出原帖漏掉的一点。作者有理由回你，他的读者也有理由点进你的主页。
+
 ## 为什么是回复
 
-X 用一组权重把「读者接下来会做什么」的预测加总，用来排「为你推荐」。下面是 2026 年 12 月 9 日从线上配置同步下来的默认值：
+X 决定把什么推给你，靠的是猜：猜每个读者看到这条帖会做什么，再把这些猜测加起来打分。每种动作有一个权重，权重越大，X 越看重这个动作。
+
+下面是 X 当前对几种常见动作的默认权重：
+
+| 动作 | 权重 |
+| :-- | --: |
+| 点赞 | 0.708 |
+| 转发 | 1.0 |
+| **回复** | **5.0** |
+| **引用** | **5.0** |
+| 静音作者 | −58.8 |
+
+这对你意味着：
+
+- **一条回复或引用，比点赞重得多。** 所以 x-engage 帮你写回复，而不是去点赞。
+- **惹人烦的代价很大。** 静音是 −58.8。一条像机器人写的回复，坏处可能比好处还多。
+- **不要读成「1 条回复 = 7 个赞」。** 权重乘的是「这个读者有多大可能这么做」的猜测，不是次数。回复比点赞少见，所以权重给得大。
+
+<details>
+<summary><b>查看完整权重表</b></summary>
 
 | 动作 | 权重 |
 | :-- | --: |
@@ -157,41 +283,25 @@ X 用一组权重把「读者接下来会做什么」的预测加总，用来排
 | 静音 | −58.8 |
 | 举报 | −234.0 |
 
-来源：[xai-org/x-algorithm](https://github.com/xai-org/x-algorithm/blob/main/vm-ranker/params.rs)，文件里写着 `last sync 2026-12-09T00:49:33Z`。
+来源：X 开源的排序代码 [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm/blob/main/vm-ranker/params.rs)。文件里写明是 2026 年 12 月 9 日从 X 线上设置同步下来的。X 随时可能调整。
 
-每个权重乘的是「这个读者会做这件事」的预测概率，不是赞或回复的条数。回复 5.0、点赞 0.708，不能读成「一条回复等于 7 个赞」。点赞常见，回复少见，回复的权重大，是为了让这种少见的动作也能影响排序。
+</details>
 
-方向很清楚。回复和引用都比点赞重。互相关注的人之间再回一条，还要再加 15。「不感兴趣」是 −55.72，静音是 −58.8，比一条认真回复重得多。「太准了」「这篇我存下来」给不了读者可回的内容，也是最容易被人划走的那种回复。x-engage 写的是另一种。
+## 你会拿到什么
 
-## 改写前后
+**先是一张人设卡。** 它读你的简介、置顶和近期的帖，写下你的领域、语言、语气和不碰的话题。开始找帖之前，你可以改其中任何一项。
 
-原帖：
+**然后是最多 8 条草稿。** 每条帖都要过三道关，保证你的回复还能被人看到：
 
-> 按使用量计价，是 SaaS 最公平的方式。
+| 条件 | 原因 |
+| :-- | :-- |
+| 作者粉丝是你的 10 到 100 倍 | 他的读者值得触达，账号又没大到不看回复 |
+| 帖子发出不到 90 分钟 | X 还在把它推给别人 |
+| 回复少于 20 条 | 你的回复不会被埋掉 |
 
-常见的回复：
+**草稿像你自己写的。** 它照着你平时发帖的句子长短和用词来写。5 条评论用的写法各不相同，比如补一个事实、补一个反例、问一个原帖没回答的问题。每条草稿都会提到原帖里的具体内容。不加话题标签。每条都控制在 X 计数的 200 以内（一个汉字算 2）。
 
-> 太准了，这篇我存下来。
-
-x-engage 的草稿：
-
-> 按使用量计价确实好解释。它解释不了的是，重用户正好是留下来的那些人。
-
-第二条先接住对方，再点出原帖没说的那种情况。作者有理由回它。
-
-## 一次运行会给你什么
-
-**先给一张人设卡。** 赛道、语言、语气、不碰的话题，从你的简介、置顶和近帖里读出来。看不出赛道或语言时，它先把卡发给你，问清楚再找帖。
-
-**再给最多 8 张卡：5 条评论、2 条引用配文、1 条纯转发。** 每条帖都按「你的回复还能被看到」来挑：
-
-- 作者粉丝是你的 10 到 100 倍。他的读者值得触达，账号又不至于大到作者完全不看回复。
-- 帖子发出不到 90 分钟，你的回复落在它还在被推送的时候。
-- 回复少于 20 条，你的不会被埋掉。
-
-**草稿像你本人写的。** 十种写法，比如补一个事实、补一个反例、问那个被跳过的问题。同一次的 5 条评论写法各不相同。每条草稿都写到原帖里的具体数字、名字、条件或分歧。不加话题标签，长度控制在 X 的加权字数以内。
-
-一张卡长这样：
+一张草稿卡长这样：
 
 ```text
 1. 评论
@@ -204,38 +314,70 @@ x-engage 的草稿：
 按使用量计价确实好解释。它解释不了的是，重用户正好是留下来的那些人。
 ```
 
-你用中文提问，卡片就是中文。你用英文提问，卡片就是英文。每条草稿都用原帖的语言。
+你用中文问，卡片就是中文；用英文问，卡片就是英文。每条草稿都跟原帖用同一种语言。
 
-## 安装
+## 快速开始
 
-在这个目录里执行：
+**你需要**
+
+- 一个支持 skill 的 AI 助手，比如 Cursor 或 Claude Code。
+- 让这个助手能读 X，比如接上一个能查用户、读帖子、搜索的 X 连接器或 MCP。只需要读，不需要 X API key，也不需要 X Premium。
+
+**1. 安装**
+
+在这个文件夹里执行：
 
 ```bash
-mkdir -p ~/.cursor/skills
-cp -R . ~/.cursor/skills/x-engage
+# Cursor
+mkdir -p ~/.cursor/skills && cp -R . ~/.cursor/skills/x-engage
+
+# Claude Code
+mkdir -p ~/.claude/skills && cp -R . ~/.claude/skills/x-engage
 ```
 
-装好后新开一轮对话。对话需要已经接上 X 的只读能力，不需要 X API key。
+**2. 新开一个对话**，让助手加载这个 skill。
 
-## 开始
+**3. 运行**
 
 ```text
 /x-engage @你的用户名
 ```
 
-用户名写在同一句里。想在这一次改赛道、语气或不碰的话题，直接回复在人设卡下面。
+想在这一次改领域、语气或不碰的话题，直接在人设卡下面回复要改的内容就行。
 
-## 发布留在你手里
+## 常见问题
 
-每条草稿都由你自己发。这个 skill 不代发、不点赞、不关注、不转发，也不写你的原创帖。
+<details>
+<summary><b>它会替我发帖吗？</b></summary>
 
-## 记录
+不会。它只写草稿，从不发帖、点赞、关注或转发，也不写你自己的原创帖。
 
-建议过的作者和帖子写在你电脑上的 `~/.x-engage/<用户名>.md`，保留 14 天，下次不会把你带到同一批人那里。人设卡不保存。
+</details>
+
+<details>
+<summary><b>会不会让我的账号被限流？</b></summary>
+
+这个 skill 不在 X 上做任何操作，所有内容都由你亲手发。它也避开常见的垃圾号习惯：不加话题标签，一次最多 8 条，跳过抽奖、「回复即参与」、引战和纯广告帖。账号怎么用，最终还是由你决定。
+
+</details>
+
+<details>
+<summary><b>为什么要找粉丝是我 10 到 100 倍的账号？</b></summary>
+
+比你小的账号带不来新读者。大太多的账号每条有几百条回复，你的会被淹没，作者也看不到。10 到 100 倍是中间那一档。
+
+</details>
+
+<details>
+<summary><b>它会在我电脑上存什么？</b></summary>
+
+只存它推荐过的作者和帖子，放在 `~/.x-engage/<用户名>.md`，超过 14 天的会删掉。这样下次不会把你带到同一批人那里。人设卡不保存。
+
+</details>
 
 ## 文件
 
-- `SKILL.md`：每次运行的步骤
-- `references/reply-types.md`：十种写法，中文和英文各一个例子
+- `SKILL.md`：助手执行的步骤
+- `references/reply-types.md`：十种回复写法，每种都有中文和英文例子
 
 许可见 [MIT](LICENSE)。
