@@ -1,0 +1,14 @@
+{
+  "name": "x-engage",
+  "version": "1.0.0",
+  "description": "Write the reply the author answers. Reads your X account, finds fresh posts in your niche, and drafts replies, quotes, and a repost in your own voice. You post them by hand.",
+  "author": {
+    "name": "Noel Kwan",
+    "email": "noel0kwan@gmail.com",
+    "url": "https://github.com/Noel0Kwan"
+  },
+  "homepage": "https://github.com/Noel0Kwan/X-SKILLS",
+  "repository": "https://github.com/Noel0Kwan/X-SKILLS",
+  "license": "MIT",
+  "keywords": ["x", "twitter", "replies", "social-media", "growth", "agent-skills"]
+}

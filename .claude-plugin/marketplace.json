@@ -1,0 +1,16 @@
+{
+  "name": "noel0kwan",
+  "description": "Agent skills by Noel Kwan",
+  "owner": {
+    "name": "Noel Kwan",
+    "email": "noel0kwan@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "x-engage",
+      "source": "./",
+      "description": "Write the reply the author answers. Finds fresh X posts in your niche and drafts replies in your own voice. You post them by hand.",
+      "version": "1.0.0"
+    }
+  ]
+}
