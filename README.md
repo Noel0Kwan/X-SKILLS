@@ -22,20 +22,28 @@ x-engage is an agent skill for X (Twitter) creators. Give it your handle. It rea
 
 ## Why replies
 
-When Twitter (now X) open-sourced its For You ranking, it published how much each reaction adds to a post's score. These are the weights from April 2023:
+X ranks For You with a weighted sum of predicted actions. The defaults below were synced from its live config on December 9, 2026:
 
-| Reaction | Weight | Compared with a like |
-| :-- | --: | --: |
-| Like | 0.5 | 1× |
-| Repost | 1.0 | 2× |
-| Opens the author's profile, then likes or replies | 12.0 | 24× |
-| Reply | 13.5 | 27× |
-| **Reply that the author engages with** | **75.0** | **150×** |
-| "Show less often", block, or mute | −74.0 | wipes out one author-engaged reply |
+| Action | Weight |
+| :-- | --: |
+| Like | 0.708 |
+| Repost | 1.0 |
+| Reply | 5.0 |
+| Quote | 5.0 |
+| Share in a DM | 5.0 |
+| Follow the author | 4.0 |
+| Copy the link to share | 20.0 |
+| Extra on a reply between two people who follow each other | +15.0 |
+| Not interested | −55.72 |
+| Block | −31.2 |
+| Mute | −58.8 |
+| Report | −234.0 |
 
-Source: [twitter/the-algorithm-ml](https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md). X says the weights can change at any time, so read them as a direction, not a promise.
+Source: [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm/blob/main/vm-ranker/params.rs), noted in the file as `last sync 2026-12-09T00:49:33Z`.
 
-Two things follow. A reply the author answers is the strongest signal on the list. A reply that reads like a bot can earn "show less often", which costs about as much. "So true" and "bookmarking this" give the author nothing to answer. x-engage writes the other kind.
+Each weight multiplies the predicted chance that a reader will do that action. It does not count likes or replies. A reply weight of 5.0 beside a like weight of 0.708 does not mean one reply equals seven likes. Likes are common and replies are rare, so the reply weight is larger so the rarer action can move the ranking.
+
+The direction is still plain. A reply and a quote outweigh a like. A reply between mutual follows gets another +15. "Not interested" is −55.72 and mute is −58.8, heavier than a real reply. "So true" and "bookmarking this" give the reader nothing to answer, and they are the replies people dismiss. x-engage writes the other kind.
 
 ## Before and after
 
@@ -132,20 +140,28 @@ x-engage 是给 X（Twitter）创作者用的 Agent Skill。你给它用户名�
 
 ## 为什么是回复
 
-Twitter（现在的 X）开源「为你推荐」排序时，公布了每种互动给一条帖加多少分。下面是 2023 年 4 月公布的权重：
+X 用一组权重把「读者接下来会做什么」的预测加总，用来排「为你推荐」。下面是 2026 年 12 月 9 日从线上配置同步下来的默认值：
 
-| 互动 | 权重 | 相当于几个赞 |
-| :-- | --: | --: |
-| 点赞 | 0.5 | 1 |
-| 转发 | 1.0 | 2 |
-| 点进作者主页，再点赞或回复 | 12.0 | 24 |
-| 回复 | 13.5 | 27 |
-| **回复，并且作者回应了这条回复** | **75.0** | **150** |
-| 「减少推荐」、拉黑或静音 | −74.0 | 抵掉一条被作者回应的回复 |
+| 动作 | 权重 |
+| :-- | --: |
+| 点赞 | 0.708 |
+| 转发 | 1.0 |
+| 回复 | 5.0 |
+| 引用 | 5.0 |
+| 私信分享 | 5.0 |
+| 关注作者 | 4.0 |
+| 复制链接去分享 | 20.0 |
+| 互相关注的两个人之间的回复，额外再加 | +15.0 |
+| 不感兴趣 | −55.72 |
+| 拉黑 | −31.2 |
+| 静音 | −58.8 |
+| 举报 | −234.0 |
 
-来源：[twitter/the-algorithm-ml](https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md)。X 说明这些权重随时会调，所以只看方向，不当承诺。
+来源：[xai-org/x-algorithm](https://github.com/xai-org/x-algorithm/blob/main/vm-ranker/params.rs)，文件里写着 `last sync 2026-12-09T00:49:33Z`。
 
-由此可以得出两点。作者愿意回应的回复，是整张表里分量最重的信号。读起来像机器人的回复，可能换来「减少推荐」，扣掉的差不多一样多。「太准了」「这篇我存下来」给不了作者任何可回的东西。x-engage 写的是另一种。
+每个权重乘的是「这个读者会做这件事」的预测概率，不是赞或回复的条数。回复 5.0、点赞 0.708，不能读成「一条回复等于 7 个赞」。点赞常见，回复少见，回复的权重大，是为了让这种少见的动作也能影响排序。
+
+方向很清楚。回复和引用都比点赞重。互相关注的人之间再回一条，还要再加 15。「不感兴趣」是 −55.72，静音是 −58.8，比一条认真回复重得多。「太准了」「这篇我存下来」给不了读者可回的内容，也是最容易被人划走的那种回复。x-engage 写的是另一种。
 
 ## 改写前后
 
