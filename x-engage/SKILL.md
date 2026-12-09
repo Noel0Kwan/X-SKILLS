@@ -1,8 +1,8 @@
 ---
 name: x-engage
 description: >-
-  养号，面向中文用户和英文用户。读博主自己的 X 账号，找值得评论、引用或转发的中文或英文帖，起草由博主手工发布的文案。
-  For Chinese and English users: they give their handle and want 找帖评论, 起草引用, or reply drafts.
+  用 /x-engage 启动。面向中文用户和英文用户。读博主自己的 X 账号，找值得评论、引用或转发的中文或英文帖，起草由博主手工发布的文案。
+  Start with /x-engage. For Chinese and English users who give their handle and want reply, quote, or repost drafts.
 license: MIT
 ---
 
@@ -16,7 +16,7 @@ license: MIT
 
 ## 1. 确认账号
 
-用户名来自这句消息里的 `@名字`、主页链接，或「用我现在登录的账号」且只读工具能读到该账号。
+用户名来自 `/x-engage` 这句里的 `@名字`、主页链接，或「用我现在登录的账号」/ “use my logged-in account”，且只读工具能读到该账号。
 
 这一步做完时，手上有一个用户名，或者已经开口要用户名并停住。没有用户名时不读取、不起草。
 

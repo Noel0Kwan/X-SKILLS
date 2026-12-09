@@ -30,10 +30,10 @@ Start a new chat after installing. The chat needs a read-only X connection.
 ## Start
 
 ```text
-养号，我的账号是 @yourhandle
+/x-engage @yourhandle
 ```
 
-`找帖评论`, `起草引用`, and `reply drafts` also start a run. Include your handle.
+`/x-engage` starts a run. Put your handle in the same message.
 
 The profile lasts for this chat only. Edit the niche, languages, tone, or topics to avoid in your reply, and this run uses your wording. Languages default to 中文 and English.
 
@@ -78,10 +78,10 @@ cp -R . ~/.cursor/skills/x-engage
 ## 开始
 
 ```text
-养号，我的账号是 @你的用户名
+/x-engage @你的用户名
 ```
 
-「找帖评论」「起草引用」和 `reply drafts` 也可以，记得带上用户名。
+用 `/x-engage` 启动。同一句里写上用户名。
 
 人设只在这一次对话里生效。你直接改赛道、语言、语气或不碰的话题，这一次按你改的来。语言默认只有中文和 English。
 
