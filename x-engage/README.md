@@ -118,6 +118,7 @@ Author: @name · about 12,000 followers · 20 min ago · 6 replies
 Link: https://x.com/name/status/123
 Post: Usage-based pricing is the fairest model for SaaS.
 Type: Agree, then the fork
+Length: 96/200
 Why: Fresh, few replies, and it sits on the pricing work you already post about.
 Draft:
 Usage pricing is easy to explain. It does not explain why the heavy users are the ones who stay.
@@ -309,6 +310,7 @@ X 决定把什么推给你，靠的是猜：猜每个读者看到这条帖会做
 链接：https://x.com/name/status/123
 原帖：按使用量计价，是 SaaS 最公平的方式。
 写法：先同意再分歧
+字数：68/200
 为什么：刚发出，回复还少，正好是你常写的定价话题。
 草稿：
 按使用量计价确实好解释。它解释不了的是，重用户正好是留下来的那些人。
