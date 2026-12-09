@@ -2,19 +2,21 @@ This page is English first, then Chinese. The skill is for Chinese users as well
 
 这一页前面是英文，后面是中文。中文用户同样适用。
 
+<p align="center">
+  <img alt="x-engage: show up where your readers already are" src="../assets/banner.png" width="100%">
+</p>
+
 # x-engage
 
-An agent skill for Chinese and English users. It reads your own X account, finds Chinese or English posts worth a reply, quote, or repost, and drafts the copy you paste yourself.
+**x-engage** gets you into conversations your audience is already reading. It finds the posts, then drafts the reply, the quote, and the repost in your own voice. You paste them yourself.
 
-Ask in Chinese and the profile card and notes are Chinese. Ask in English and they are English. A Chinese post gets a Chinese draft. An English post gets an English draft.
+Ask in English and the card is English. Ask in Chinese and the card is Chinese. A Chinese post gets a Chinese draft. An English post gets an English draft.
 
-## What one run gives you
+## What you get
 
-A profile card comes first: niche, languages, tone, and topics to avoid. When the niche and languages can be read from the bio and the last 90 days of posts, the same reply continues with up to 8 cards: 5 replies, 2 quote captions, and 1 plain repost. Empty fields stay empty until you fill them.
-
-## What it does not do
-
-You post the copy yourself. The skill does not post, like, follow, or repost, and it does not write your original posts.
+| The opening | Your voice | Not a template |
+| --- | --- | --- |
+| Same niche. The author is about 10× to 100× your size, the post is under 90 minutes old, and it has fewer than 20 replies. | It reads your bio and recent posts first, then gives 5 replies, 2 quote captions, and 1 plain repost. | The last line has to land on a specific point in that post. No “I saved this”, no “so true”, no “bookmarking this”. |
 
 ## Install
 
@@ -35,7 +37,9 @@ Start a new chat after installing. The chat needs a read-only X connection.
 
 `/x-engage` starts a run. Put your handle in the same message.
 
-The profile lasts for this chat only. Edit the niche, languages, tone, or topics to avoid in your reply, and this run uses your wording. Languages default to 中文 and English.
+## What it does not do
+
+You post the copy yourself. The skill does not post, like, follow, or repost, and it does not write your original posts.
 
 ## Log
 
@@ -46,23 +50,19 @@ Suggested authors and posts are written to `~/.x-engage/<handle>.md` on your com
 - `SKILL.md`: the steps for a run
 - `references/reply-types.md`: the ten draft shapes, read only while drafting, with one Chinese and one English example each
 
-Post selection uses account size, freshness, and whether you can add a line, then picks a shape for that post. Those judgments follow public skills. The steps and the copy here are written for this repo.
-
 License: [MIT](LICENSE).
 
 # x-engage
 
-给中文用户和英文用户用的 Agent Skill。它读你自己的 X 账号，找出值得评论、引用或转发的中文或英文帖，并写出你复制后自己去发的文案。
+**x-engage** 让你出现在目标读者已经在看的对话里。它按你的赛道找帖，再用你自己的语气起草评论、引用和转发。发布由你亲手贴。
 
-你用中文提问，人设卡和说明就是中文。你用英文提问，就是英文。中文帖写中文草稿，英文帖写英文草稿。
+你用英文提问，人设卡就是英文。你用中文提问，人设卡就是中文。中文帖写中文草稿，英文帖写英文草稿。
 
-## 一次运行会给你什么
+## 你会拿到什么
 
-先是一张人设卡：赛道、语言、语气、不碰的话题。赛道和语言都能从简介和近 90 天的帖子里看出来时，同一次回复继续给最多 8 张卡片：5 条评论、2 条引用配文、1 条纯转发。看不出来的栏留空，你补上再继续。
-
-## 它不做什么
-
-文案由你自己贴到 X 上。这个 skill 不代发、不点赞、不关注、不转发，也不写你的原创帖。
+| 找得到缝 | 像你本人 | 不像模板 |
+| --- | --- | --- |
+| 同赛道。作者大约是你的 10 到 100 倍，帖子在 90 分钟内，回复少于 20。 | 先读简介和近帖，再给 5 条评论、2 条引用、1 条纯转发。 | 最后一下必须落到这条帖的具体点上。不写「这篇我存下来」「太准了」，也不写 “bookmarking this”。 |
 
 ## 安装
 
@@ -83,7 +83,9 @@ cp -R . ~/.cursor/skills/x-engage
 
 用 `/x-engage` 启动。同一句里写上用户名。
 
-人设只在这一次对话里生效。你直接改赛道、语言、语气或不碰的话题，这一次按你改的来。语言默认只有中文和 English。
+## 它不做什么
+
+文案由你自己贴到 X 上。这个 skill 不代发、不点赞、不关注、不转发，也不写你的原创帖。
 
 ## 记录
 
@@ -94,6 +96,14 @@ cp -R . ~/.cursor/skills/x-engage
 - `SKILL.md`：每次运行的步骤
 - `references/reply-types.md`：起草时才读的十种写法，中文和英文各有一个形状
 
-选帖时看作者体量、帖子新不新、还有没有位置说话，再按帖子选一种写法。这些判断参考了公开 skill 的做法。这里的步骤和正文是按这个仓库的约定写的。
-
 许可见 [MIT](LICENSE)。
+
+## About / 作者
+
+Noel Kwan
+
+> Sharing pragmatic AI monetization workflows, decoding early-stage AI startup models (YC & beyond), and tracking crypto cycles & macro liquidity. NFA.
+
+- Email: [noel0kwan@gmail.com](mailto:noel0kwan@gmail.com)
+- X: [@noel0kwan](https://x.com/noel0kwan)
+- GitHub: [@noel0kwan](https://github.com/Noel0Kwan)
