@@ -3,7 +3,7 @@ This page is English first, then Chinese. The skill is for Chinese users as well
 这一页前面是英文，后面是中文。中文用户同样适用。
 
 <p align="center">
-  <img alt="x-engage: show up where your readers already are" src="../assets/banner.png" width="100%">
+  <img alt="x-engage: Write the reply the author answers." src="../assets/banner.png" width="100%">
 </p>
 
 # x-engage
