@@ -1,8 +1,8 @@
 # x-engage 长文（X Article）终稿
 
-Grok 起草，Claude Opus 润色。中文、英文各一篇，各自独立成文，不是逐句对译。
+Grok 起草，Claude Opus 润色，再按受众改过一版。读者是在 X（Twitter）上做内容的创作者，他们要的是涨粉和曝光。中文、英文各一篇，各自独立成文，不是逐句对译。
 
-事实只来自仓库和一次真实运行的截图。没有编造数据，没有提作者粉丝数，没有提加密货币，没有提竞品。
+事实只来自仓库和一次真实运行的截图。没有编造涨粉或曝光的数据，没有提作者粉丝数，没有提加密货币，没有提竞品。
 
 ## 发布说明
 
@@ -27,13 +27,17 @@ Grok 起草，Claude Opus 润色。中文、英文各一篇，各自独立成文
 
 # 中文
 
-**标题：** 我去读了 X 的开源排序代码，一个数字改了我发评论的方式
+**标题：** 想涨粉、想要曝光，就从一条回复开始
 
-**副标题：** 写给几百到几千个粉丝的人：怎么在还热的帖下面，写出一句作者接得住的话。
+**副标题：** 写给在 X 上做内容的人：你要的曝光和涨粉，都发生在别人还热的帖子下面。
 
 **封面：** article-cover-zh.jpg
 
-我去翻了 X 公开的排序代码，想弄明白一件小事：在别人帖子下面回一句话，到底有没有用。看完以后，我再也不回「太准了，这篇我存下来」这种话了。
+你在 X 上做内容，要的是两样东西：涨粉，还有曝光。点赞这两样都给不了你。
+
+一条写在对的帖子下面的回复可以。那条帖正在被人看，你的回复就出现在这些人眼前，这是曝光。你那句话要是具体，就有人点进你的主页、按下关注，这是涨粉。你自己后面发的帖，才会被更多人看到。
+
+我去翻了 X 公开的排序代码，就是想确认这条路是不是真的。看完以后，我再也不回「太准了，这篇我存下来」这种话了。
 
 让我改主意的是一个负数。你不用跟着去看代码，记住三个数就够了。下面按我读的顺序写，最后是我为这件事做的一个小工具，还有怎么装。
 
@@ -55,9 +59,11 @@ X 把一条内容推给某个读者之前，会先估计：这个人看到它，
 
 这三个数我最后记住了两件事。回复和引用比点赞重得多。让人想静音你的回复，还不如不发。
 
-## 几百到几千个粉丝，评论写在哪
+所以创作者要的那两样，走的是同一条路。去一条还热的帖下面，留下一句作者接得住的话。点赞省事，但不把你带到任何人面前。
 
-如果你有几百到几千个粉丝，想让更多人看见你，最实在的位置是一条已经有人在读的帖子下面，而且作者还在看回复。你那句话要扣住这条帖本身，读起来像你平时会说的话。
+## 创作者的曝光和涨粉，发生在哪
+
+你自己发一条帖，看到的人基本是已经关注你的人。想碰到还没关注你的人，最实在的位置是别人的帖子下面：那条帖已经有人在读，作者也还在看回复。你那句话要扣住这条帖本身，读起来像你平时会说的话。看见它的人，才有理由点进你的主页。点进去的人里，才有人关注你。这就是曝光，也是涨粉。
 
 道理不难，难在手做。帖子还热的时候，你得先找到一条值得回的，再把想法压成一句不空的话。时间一紧，写出来的常常就是「太准了」。作者没什么可接的，看帖的人也没理由点进你的主页。要是写得再像机器人一点，还可能撞上那个 -58.8。
 
@@ -65,13 +71,13 @@ X 把一条内容推给某个读者之前，会先估计：这个人看到它，
 
 ## 所以我做了 x-engage
 
-x-engage 是一个免费的开源技能，MIT 协议，放在我的 X-SKILLS 工具包里。你把它装进 AI 助手，找帖和起草这两件麻烦事就交给它。用起来是这样的。
+x-engage 是一个免费的开源技能，MIT 协议，放在我的 X-SKILLS 工具包里，给在 X 上做内容的人用。你把它装进 AI 助手，找帖和起草这两件麻烦事就交给它。用起来是这样的。
 
 你只需要输入一句：/x-engage @你的用户名。
 
 它先读你的账号，包括简介、置顶帖和最近约 80 条帖子，然后给你一张人设卡，写下它理解的你：做什么领域，用什么语言，什么语气。哪里不对，你直接改。领域或语言要是读不出来，它会先停下来问你，不会硬猜。
 
-接着它去找帖，每一条都要过三关：作者粉丝是你的 10 到 100 倍，帖子发出不到 90 分钟，回复少于 20 条。引战帖、抽奖、回复即参与、广告、你最近刚回过的作者、你说过不碰的话题，一律跳过。
+接着它去找帖，每一条都要过三关：作者粉丝是你的 10 到 100 倍，帖子发出不到 90 分钟，回复少于 20 条。这三关卡的就是曝光。对方的读者值得你去碰，帖子还在被推，你的回复不会被埋掉。引战帖、抽奖、回复即参与、广告、你最近刚回过的作者、你说过不碰的话题，一律跳过。
 
 [配图: post-07-filters.jpg]
 
@@ -154,27 +160,31 @@ gemini extensions install https://github.com/Noel0Kwan/X-SKILLS
 
 ## 今天跑一次
 
-现在就装上，今天跑一次。它会告诉你先发哪一张，你就把那一张发出去。只做这一件事就够了。
+现在就装上，今天跑一次。它会告诉你先发哪一张，你就把那一张发出去。发出去的那一下，就是今天有一批本来看不到你的人，看到了你。曝光和涨粉都从这一下开始。
 
 仓库：https://github.com/Noel0Kwan/X-SKILLS
 
-**分享帖（97 字）：**
+**分享帖（93 字）：**
 
 ```
-X 的排序代码里，静音作者的权重是 -58.8。一条像机器人写的回复，可能比不回还亏。我做了个免费技能 x-engage，帮你找还热的帖，起草一句具体的回复。今天装上跑一次，先发它推荐的第一张。
+想在 X 上涨粉、想要曝光，点赞帮不上忙。回复比点赞重得多，静音作者是 -58.8，像机器人的回复比不回还亏。x-engage 帮你找还热的帖，起草一句具体的回复，你自己发。今天跑一次。
 ```
 
 ---
 
 # English
 
-**Title:** I Read X's Open-Source Ranking Code. One Number Changed How I Reply.
+**Title:** Followers and Impressions Start With One Reply
 
-**Subtitle:** For people with a few hundred to a few thousand followers: how to find a post that's still fresh and leave a reply the author can actually answer.
+**Subtitle:** For people who create on X: the impressions and the followers you want both happen under someone else's post, while it's still fresh.
 
 **Cover:** article-cover-en.jpg
 
-I went through the ranking code X published because I wanted to answer one small question: does replying under other people's posts actually do anything? By the end I had stopped writing "So true, bookmarking this."
+If you create on X, you want two things: more followers, and more impressions. Likes give you neither.
+
+A reply under the right post can. That post is already being read, so your reply shows up in front of people who don't follow you yet. That's impressions. If the line is specific, some of them open your profile and follow. That's followers. Your own posts get seen by more people after that.
+
+I went through the ranking code X published to check whether this was actually how it works. By the end I had stopped writing "So true, bookmarking this."
 
 What changed my mind was a negative number. You don't need to read any code to follow along. Three numbers are enough, and I'll walk through them in the order I found them, then show you the small tool I built because of them, and how to install it.
 
@@ -198,23 +208,25 @@ The mute weight is negative and far larger than the other two. If X expects a re
 
 I walked away with two rules. Replies and quotes matter far more than likes. A reply that makes people want to mute you is worse than silence.
 
-## Where a small account should show up
+So the two things a creator wants come from the same place. Show up under a post that's still fresh, and leave a line the author can answer. A like is easy. It doesn't put you in front of anyone new.
 
-If you have a few hundred to a few thousand followers and want more people to find you, the best place to be is under a fresh post from an author who still reads their replies, saying something specific about that post in your own voice.
+## Where a creator's impressions and followers come from
 
-Knowing that is easy. Doing it by hand is the tedious part. You have to find a post worth answering while it's still fresh, then get your thought down to one line that actually says something. When you're in a hurry, you type "Great point!" The author has nothing to answer. Nobody scrolling the thread has a reason to tap your name. And if it sounds canned enough, you're flirting with that -58.8.
+Post something yourself and the people who see it are mostly people who already follow you. To reach people who don't, the practical place is under someone else's post: it already has readers, and the author still reads replies. Your line has to be about that post, and it has to sound like you. That's what gives a stranger a reason to open your profile, and a reason to follow. Impressions first, followers after.
+
+Doing it by hand is the tedious part. You have to find a post worth answering while it's still fresh, then get your thought down to one line that actually says something. When you're in a hurry, you type "Great point!" The author has nothing to answer. Nobody scrolling the thread has a reason to tap your name. And if it sounds canned enough, you're flirting with that -58.8.
 
 That's where most people give up. They either stop replying, or they paste the post into an AI and get back a polished compliment that says nothing.
 
 ## So I built x-engage
 
-x-engage is a free Agent Skill, MIT licensed, in my X-SKILLS pack at https://github.com/Noel0Kwan/X-SKILLS. You add it to your AI assistant, and it takes over the two annoying parts: finding the post and drafting the line.
+x-engage is a free Agent Skill, MIT licensed, in my X-SKILLS pack at https://github.com/Noel0Kwan/X-SKILLS. It's for people who create on X. You add it to your AI assistant, and it takes over the two annoying parts: finding the post and drafting the line.
 
 It starts with one line from you: /x-engage @yourhandle.
 
 It reads your bio, your pinned post and roughly your 80 most recent posts, then shows you a profile card with your niche, your languages and your tone. You can correct anything on it. If it can't work out your niche or your language, it asks you before going further.
 
-Then it goes looking for posts, and each one has to clear three checks. The author has 10x to 100x your followers. The post is under 90 minutes old. It has fewer than 20 replies. Rage bait, giveaways, reply-to-win posts, ads, authors you've replied to recently and topics you've said to avoid are all skipped.
+Then it goes looking for posts, and each one has to clear three checks. The author has 10x to 100x your followers. The post is under 90 minutes old. It has fewer than 20 replies. Those checks are about impressions: their readers are worth reaching, the post is still being shown, and your reply won't be buried. Rage bait, giveaways, reply-to-win posts, ads, authors you've replied to recently and topics you've said to avoid are all skipped.
 
 [Image: post-07-filters.jpg]
 
@@ -297,12 +309,12 @@ gemini extensions install https://github.com/Noel0Kwan/X-SKILLS
 
 ## Run it once today
 
-Install it and run it once today. It will tell you which card to post first. Post that one. That's the whole assignment.
+Install it and run it once today. It will tell you which card to post first. Post that one. That single reply is you showing up in front of people who wouldn't have seen you otherwise. Impressions and followers both start there.
 
 Repo: https://github.com/Noel0Kwan/X-SKILLS
 
-**Share post (257 characters):**
+**Share post (236 characters):**
 
 ```
-X's ranking code weights muting the author at -58.8, so a bot-like reply can cost more than silence. I built x-engage, a free skill that finds fresh posts and drafts a specific reply. You send it. Install it, run it once today, post the card it picks first.
+You create on X and want followers and impressions. Likes don't deliver either. A reply is weighted 5.0, a like 0.708, and muting the author -58.8. x-engage finds a fresh post and drafts a specific reply. You send it. Run it once today.
 ```
