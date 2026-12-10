@@ -1,5 +1,9 @@
 This page is English first, then Chinese. [跳到中文](#中文)
 
+<p align="center">
+  <img alt="X-SKILLS: They do the legwork; you decide what goes out." src="assets/banner.png" width="100%">
+</p>
+
 # X-SKILLS
 
 **Agent skills for people who grow on X. They do the legwork; you decide what goes out.**
@@ -61,6 +65,7 @@ Then open a new chat and run a skill:
 ```text
 X-SKILLS/
 ├── README.md                 this page
+├── assets/banner.png         pack banner
 ├── LICENSE
 ├── install.sh / install.ps1  install every skill
 ├── .claude-plugin/           Claude Code plugin + marketplace
@@ -153,6 +158,7 @@ cd X-SKILLS
 ```text
 X-SKILLS/
 ├── README.md                 本页：工具包总介绍
+├── assets/banner.png         工具包横幅
 ├── LICENSE
 ├── install.sh / install.ps1  一次装好全部 skill
 ├── .claude-plugin/           Claude Code 插件与 marketplace
@@ -167,7 +173,6 @@ X-SKILLS/
         ├── assets/
         └── promo/
 ```
-
 **新增 skill：** 建一个 `skills/<名字>/`，放进 `SKILL.md`（开头的 `name` 要和文件夹同名）和 `README.md`，再在上面的技能列表加一行。安装脚本、Claude Code 插件、Gemini 扩展和 `npx skills` 都会自动识别新文件夹。
 
 ## 底线
