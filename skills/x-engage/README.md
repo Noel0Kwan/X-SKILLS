@@ -2,8 +2,12 @@ This page is English first, then Chinese. The skill works for Chinese users as w
 
 这一页前面是英文，后面是中文。中文用户同样适用，[点这里直接跳到中文](#中文)。
 
+This is one skill in the [X-SKILLS](../../README.md) pack. The pack README has the full list and how to install every skill at once.
+
+这是 [X-SKILLS](../../README.md) 工具包里的一个 skill。总介绍、技能列表和一次性安装方式见仓库根目录 README。
+
 <p align="center">
-  <img alt="x-engage: Write the reply the author answers." src="../../assets/banner.png" width="100%">
+  <img alt="x-engage: Write the reply the author answers." src="assets/banner.png" width="100%">
 </p>
 
 # x-engage
@@ -161,7 +165,7 @@ If your tool can't read X, x-engage tells you what is missing and stops. It neve
 
 ```bash
 claude plugin marketplace add Noel0Kwan/X-SKILLS
-claude plugin install x-engage@noel0kwan
+claude plugin install x-skills@noel0kwan
 ```
 
 ### Gemini CLI
@@ -202,7 +206,7 @@ Then ask: `/x-engage @yourhandle`. Once it works, you can turn it into a routine
 
 For apps that can't install skills:
 
-1. Open [`prompts/x-engage.md`](../../prompts/x-engage.md), click **Raw**, and copy all of it.
+1. Open [`prompts/x-engage.md`](prompts/x-engage.md), click **Raw**, and copy all of it.
 2. Paste it as the first message of a new chat, or into your project's instructions if the app has projects.
 3. Send `x-engage @yourhandle`.
 
@@ -240,11 +244,11 @@ Only a list of the authors and posts it suggested, in `~/.x-engage/<handle>.md`.
 
 ## Files
 
-- `skills/x-engage/SKILL.md`: the steps the agent follows
-- `skills/x-engage/references/reply-types.md`: the ten reply types, each with a Chinese and an English example
+- `SKILL.md`: the steps the agent follows
+- `references/reply-types.md`: the ten reply types, each with a Chinese and an English example
 - `prompts/x-engage.md`: both files above as one prompt for chat apps, built by `tools/build.py`
-- `install.sh`, `install.ps1`: copy the skill into your agents' skill folders
-- `.claude-plugin/`, `gemini-extension.json`: the Claude Code plugin and Gemini CLI extension
+- `assets/banner.png`: README banner
+- `promo/`: sample X posts and images used to promote this skill
 
 License: [MIT](LICENSE).
 
@@ -409,7 +413,7 @@ x-engage 几乎能在所有 AI 工具里用。在下面找到你用的工具，�
 
 ```bash
 claude plugin marketplace add Noel0Kwan/X-SKILLS
-claude plugin install x-engage@noel0kwan
+claude plugin install x-skills@noel0kwan
 ```
 
 ### Gemini CLI
@@ -450,7 +454,7 @@ Install the x-engage skill from https://github.com/Noel0Kwan/X-SKILLS (folder sk
 
 不能装 skill 的聊天工具：
 
-1. 打开 [`prompts/x-engage.md`](../../prompts/x-engage.md)，点 **Raw**，全选复制。
+1. 打开 [`prompts/x-engage.md`](prompts/x-engage.md)，点 **Raw**，全选复制。
 2. 粘贴成新对话的第一条消息；如果工具有「项目」，也可以贴进项目的说明里。
 3. 发送 `x-engage @你的用户名`。
 
@@ -488,10 +492,10 @@ Install the x-engage skill from https://github.com/Noel0Kwan/X-SKILLS (folder sk
 
 ## 文件
 
-- `skills/x-engage/SKILL.md`：助手执行的步骤
-- `skills/x-engage/references/reply-types.md`：十种回复写法，每种都有中文和英文例子
+- `SKILL.md`：助手执行的步骤
+- `references/reply-types.md`：十种回复写法，每种都有中文和英文例子
 - `prompts/x-engage.md`：把上面两个文件合成一段，给聊天工具用，由 `tools/build.py` 生成
-- `install.sh`、`install.ps1`：把 skill 复制到各个工具的 skill 文件夹
-- `.claude-plugin/`、`gemini-extension.json`：Claude Code 插件和 Gemini CLI 扩展
+- `assets/banner.png`：README 横幅
+- `promo/`：宣传这个 skill 时用过的示例帖和配图
 
 许可见 [MIT](LICENSE)。

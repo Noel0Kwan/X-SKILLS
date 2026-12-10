@@ -7,10 +7,10 @@
   },
   "plugins": [
     {
-      "name": "x-engage",
+      "name": "x-skills",
       "source": "./",
-      "description": "Write the reply the author answers. Finds fresh X posts in your niche and drafts replies in your own voice. You post them by hand.",
-      "version": "1.0.0"
+      "description": "Agent skills for growing on X without sounding like a bot. Includes x-engage for reply, quote, and repost drafts.",
+      "version": "1.1.0"
     }
   ]
 }
